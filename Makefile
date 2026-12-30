@@ -1,6 +1,6 @@
 PATH := /opt/homebrew/bin:$(PATH)
 
-.PHONY: bootstrap install upgrade outdated edit
+.PHONY: bootstrap install upgrade outdated post_install edit
 
 # Installs Homebrew if it is missing
 bootstrap:
@@ -17,6 +17,11 @@ upgrade:
 
 outdated:
 	brew outdated
+
+# Runs tailscaled from boot (before login), then joins the tailnet
+post_install:
+	sudo brew services start tailscale
+	sudo tailscale up --operator=$(USER)
 
 edit:
 	vim .
