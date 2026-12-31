@@ -21,7 +21,7 @@ outdated:
 # Runs tailscaled from boot (before login), then joins the tailnet
 post_install:
 	sudo brew services start tailscale
-	sudo tailscale up --operator=$(USER)
+	sudo tailscale up --operator=$(USER) --advertise-exit-node
 
 edit:
 	vim .
